@@ -1,4 +1,0 @@
-## Patterns
-
-Mini Notation
-> Patterns
