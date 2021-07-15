@@ -39,21 +39,23 @@ Also `|+` , `+|` , ... etc. exist for taking structure from the left or from the
 
 ### Concatenating patterns
 
-`cat [ p1, p2, ... ]` concatenates cycles with no altering in both cycle lengths.
+`cat [ c1, c2, ... ]` concatenates cycles adding up the cycle lengths.
 
-`fastcat [ p1, p2, ... ]` concatenates patterns but places them in one cycle.
+`fastcat [ c1, c2, ... ]` concatenates cycles fitting to one cycle.
 
-`timeCat [ (l1,p1), (l2,p2), ... ]` same as fastcat but with a relative size parameter for the cycle length.
+`timeCat [ (l1,c1), (l2,c2), ... ]` same as fastcat but with a relative size parameter for the cycle length.
 
-`randcat [ p1, p2, ... ]` picks a pattern randomly and then another.  !! It is not a concatenating assembled from patterns at random and then played as a loop but just picking patterns at random from a list.  Do not understand the name 'randcat' for that.
+`randcat [ c1, c2, ... ]` picks a cycle randomly and then another. 
 
-`append (p1) (p2)`  plays two patterns where the cycles alternate.
+#### I do not see the difference between `cat` and `append` right now... Only the number of parameters.
 
-`fastAppend (p1) (p2)` same as `append` but squashed into one cycle.
+`append (c1) (c2)`  plays two cycles alternately.
 
-`wedge (l) (p1) (p2)` `l` part of the cycle by p1 and `1-l` part of the cycle by `p2`.
+`fastAppend (c1) (c2)` same as `append` but squashed into one cycle.
 
-`brak p`   creates a kind of break-beat pattern every other cycle.  "e1 e2 e3 e4" -> "~ ~ e1 e2 e3 e4 ~ ~" 
+`wedge (l) (c1) (c2)` `l` part of cycle c1 and `1-l` part of cycle `p2`.
+
+`brak p`   creates a kind of break-beat every other cycle.  "e1 e2 e3 e4" -> cat ["e1 e2 e3 e4" ,"~ ~ e1 e2 e3 e4 ~ ~"] 
 
 
 
