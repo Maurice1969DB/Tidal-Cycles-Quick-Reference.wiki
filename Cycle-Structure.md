@@ -55,7 +55,7 @@ Also `|+` , `+|` , ... etc. exist for taking structure from the left or from the
 
 `wedge (l) (c1) (c2)` `l` part of cycle c1 and `1-l` part of cycle `p2`.
 
-`brak p`   creates a kind of break-beat every other cycle.  `"e1 e2 e3 e4" -> cat ["e1 e2 e3 e4" ,"~ ~ e1 e2 e3 e4 ~ ~"]`
+`brak c`   creates a kind of break-beat every other cycle.  `brak "e1 e2 e3 e4" == cat ["e1 e2 e3 e4" ,"~ ~ e1 e2 e3 e4 ~ ~"]`
 
 
 
