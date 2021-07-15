@@ -24,7 +24,7 @@
 
 ### Combining two cycles with arithmetic
 
-`c1 |+| c2` adds two cycles. Takes structure from both cycles. `n "2 3" |+| n "4 5 6"` gives `"6 [7 8] 9"
+`c1 |+| c2` adds two cycles. Takes structure from both cycles. `n "2 3" |+| n "4 5 6"` gives `"6 [7 8] 9"`
 
 `c1 |*| c2` multiplies two cycles
 
