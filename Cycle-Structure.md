@@ -37,7 +37,7 @@
 Also `|+` , `+|` , ... etc. exist for taking structure from the left or from the right cycle and taking the values from the right or values from the left respectively. 
 
 
-### Concatenating patterns
+### Concatenating cycles
 
 `cat [ c1, c2, ... ]` concatenates cycles adding up the cycle lengths.
 
