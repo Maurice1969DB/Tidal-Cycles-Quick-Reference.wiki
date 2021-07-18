@@ -18,7 +18,7 @@ A cycle has a fixed duration and the position of the sounds within a pattern wil
 
 `d1 $ sound "cp bd cp bd"` will sound twice as fast, because there are more sounds in one cycle.
 
-# Value operator `#` 
+# Control operator `#` 
 
 
 
