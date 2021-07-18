@@ -26,7 +26,7 @@ Each sound in the pattern takes parameters. The `sound` function takes a sequenc
 
 `d1 $ note "c d e" # s "arpy supermandolin superpiano"` plays each note with another sound. They are now connected by the `#`-operator.
 
-The `#` operator regards both the patterns as if they are the same structure. So `"c d e"` and "arpy supermandolin superpiano" are connected.
+The `#` operator regards both the patterns as if they are the same structure. So `"c d e"` and `"arpy supermandolin superpiano"` are connected.
 
 `d1 $ note "c d e" # s "arpy superpiano"`
 
