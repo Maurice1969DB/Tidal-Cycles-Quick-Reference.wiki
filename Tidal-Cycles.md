@@ -20,6 +20,20 @@ A cycle has a fixed duration and the position of the sounds within a pattern wil
 
 # Control operator `#` 
 
+Each sound in the pattern takes parameters. The `sound` function takes a sequence of names as parameters and plays the sound and the `note` function takes a sequence of note names. 
+
+`d1 $ note "c d e"` this produces only a pattern of note names, because there is no sound connected to this pattern.
+
+
+`d1 $ note "c d e" # s "arpy supermandolin superpiano"` plays every note another instrument. 
+
+The `#` operator regards both the patterns as if they are the same structure. So `"c d e"` and "arpy supermandolin superpiano" are the same, but filled with more parameters.
+
+`d1 $ note "c d e" # s "arpy superpiano"`
+
+Both components are describing the same pattern. So `c` is played by `arpy`, `d` is played also by `arpy` because the sound `arpy` occupies the first half of the pattern and note `d` starts at one third of the pattern, still inside the `arpy` sound.
+
+
 
 
 # Pattern Structure
