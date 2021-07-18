@@ -1,21 +1,42 @@
+# Sound and patterns
+
+Creating sound in Tidal Cycles is done by defining a track which contains a sequence of instructions how to produce the sound.
+There are some preset names for tracks `d1 ... d16`, but it is possible to give them a custom name with e.g. `p "nice-track"` or `p 123`
+To apply a sound to the track a `$` (apply operator) is used. It is followed by a function that can produce the sounds. 
+The `sound` or `s` is a function that takes a sequence of sound names and creates a so called **pattern** from it. 
+
+`d1 $ sound "cp bd"`
+
+The pattern created by `"cp bd"` will be repeated infinitely in time. But how is time defined in Tidal Cycles?
+
+# Cycles
+
+To place the pattern in time, the so called **cycles** are used. In Tidal Cycles a cycle is often intrinsically coupled to a pattern. 
+A cycle has a fixed duration and the position of the sounds within a pattern will relatively scale to the duration of a cycle.
+
+`d1 $ sound "cp bd"` 
+`d1 $ sound "cp bd cp bd"` will sound twice as fast, because there are more sounds in one cycle.
+
+# Value operator `#` 
+
+
+
 # Pattern Structure
-
-A pattern is a sequence of events that is repeated after the last event in the pattern. The sequence becomes therefore infinite in length.
-To create music, time is an essential parameter. In Tidal Cycles, time is measured in cycles.
-A cycle is a unit of time and the sequence is therefore grouped into cycles of equal time. The pattern and cycle do no have to be mapped one-to-one.  Each cycle can contain a different number of events, so the duration of an event in one cycle can change. 
-
+ 
 The **pattern** can be regarded as the composition **outside-time** and **cycles** are used to place the composition **inside-time**. (After Xenakis).
 
 To place a pattern inside-time, the so-called mini-notation can be used. 
+Mini-notation is especially designed with live-coding in mind. In one go, a pattern of sounds is placed into a time structure.
+This has advantages, but also disadvantages.
 
 ## Mini Notation
 
 The Mini Notation is written between `" "`.
 
-`"e1 e2 e3 ... "` creates a pattern and is connected to one cycle, e.g. `"cp bd cp arpy"`
+`"e1 e2 e3 ... "` creates a pattern and is connected to one cycle, e.g. `s "cp bd cp arpy"`
 
 ### Pattern Grouping
-`"e1 [e2 e3] e4 ... "` groups elements as it is one element. The division of the cycle is changed by one.   E.g. `"cp [bd cp] arpy"`
+`"e1 [e2 e3] e4 ... "` groups elements as it is one element. The division of the cycle is changed by one.   E.g. `s "cp [bd cp] arpy"`
 
 ### Combining two patterns based on structure
 
@@ -53,10 +74,9 @@ Also `|+` , `+|` , ... etc. exist for taking structure from the left or from the
 
 `fastcat [ p1, p2, ... ]` concatenates pattern fitting into one cycle.
 
-`timecat [ (l1,p1), (l2,p2), ... ]` same as fastcat but with a relative size parameter for the portion of the cycle.
+`timecat [ (l1,p1), (l2,p2), ... ]` same as fastcat but with a relative duration parameter for the portion of the cycle.
 
 `randcat [ p1, p2, ... ]` picks a pattern randomly and then another, with no change in cycle length.
-
 
 `append (p1) (p2)`  plays two patterns alternately each cycle.
 
@@ -66,6 +86,12 @@ Also `|+` , `+|` , ... etc. exist for taking structure from the left or from the
 
 `brak p` creates a kind of break-beat every other cycle.
 `brak "e1 e2 e3 e4" == cat ["e1 e2 e3 e4" ,"~ ~ e1 e2 e3 e4 ~ ~"]`
+
+
+
+
+
+
 
 
 
