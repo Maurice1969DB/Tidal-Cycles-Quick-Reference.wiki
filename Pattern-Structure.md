@@ -14,7 +14,8 @@ The pattern created by `"cp bd"` will be repeated infinitely in time. But how is
 To place the pattern in time, the so called **cycles** are used. In Tidal Cycles a cycle is often intrinsically coupled to a pattern. 
 A cycle has a fixed duration and the position of the sounds within a pattern will relatively scale to the duration of a cycle.
 
-`d1 $ sound "cp bd"` 
+`d1 $ sound "cp bd"`
+
 `d1 $ sound "cp bd cp bd"` will sound twice as fast, because there are more sounds in one cycle.
 
 # Value operator `#` 
