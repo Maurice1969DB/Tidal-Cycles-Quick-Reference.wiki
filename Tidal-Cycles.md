@@ -30,11 +30,23 @@ The `#` operator regards both the patterns as if they are the same structure. So
 
 `d1 $ note "c d e" # s "arpy superpiano"`
 
-Both components are describing the same pattern. So `c` is played by `arpy`, `d` is played also by `arpy` because the sound `arpy` occupies the first half of the pattern and note `d` starts at one third of the pattern, still inside the `arpy` sound.
+Both components are describing the same pattern. So `c` is played by `arpy`, `d` is played also by `arpy` because the sound `arpy` occupies the first half of the pattern and note `d` starts at one third of the pattern, still inside the `arpy` sound. `e` is played by `superpiano`.
 
 `d1 $ note "c d" # s "arpy supermandolin superpiano"` Here `superpiano` is never played because there is no note that starts within the duration of that sound.
 
+In the connection created in this way the patterns are connected before the whole sequence is created. This can lead to some unexpected behavior when not used carefully. 
+A solution for that can be connecting two patterns after the sequences are created.
+For that **state values** can be used. This feature is new and still unstable, so use it carefully. For now, only numbers can be used in the second connected pattern.
 
+The functions `nTake`, `nCount` and `nCountTo` take a variable name and a number list to create a number pattern.
+
+`d1 $ sound “arpy supermandolin” # nTake “doremi” [0 .. 2]`
+
+The state variable “doremi” (custom name) applies the number pattern `0 1 2 0 1 2 …` after the `sound` pattern is created.
+
+To reuse the state variable in another pattern the following construction can be used.
+
+`d1 $ sound “cp bd” # n “^doremi”`
 
 
 # Pattern Structure
